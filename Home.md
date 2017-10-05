@@ -11,10 +11,14 @@ This template was originally developed by Brendon Colburn (<https://github.com/b
 With our current project, we have extended this template to address a few issues, streamline the generated objects, and provide a few more utility methods.  We have extended Brendon's initial tool for generating the TypeScript objects, converting it to an XrmToolbox plugin, and while making that conversion, it has evolved into more of a general templating tool for CRM entities.
 
 The Angular based template consists of 3 main files:
-* index.html - HTML web resource that loads and references the script resources, provides Angular app and controller elements, and provides any UI elements if required.
-* app.ts/app.js - script web resource that provides the main business logic behind the solution, such as form scripts, WebAPI calls, or additional UI elements.
-* Xrm.ts/Xrm.js - script web resource that provides common WebAPI methods, helper utilities, and the generated script objects used by the app.ts and the WebAPI calls. This relates roughly to the CRMSVCUTIL output used by CRM Plugins, Workflow activities, etc.  The Xrm.ts script will be the output of our TS Helper plugin!
+* **index.html**: HTML web resource that loads and references the script resources, provides Angular app and controller elements, and provides any UI elements if required.
+* **app.ts/app.js**: script web resource that provides the main business logic behind the solution, such as form scripts, WebAPI calls, or additional UI elements.
+* **Xrm.ts/Xrm.js**: script web resource that provides common WebAPI methods, helper utilities, and the generated script objects used by the app.ts and the WebAPI calls. This relates roughly to the CRMSVCUTIL output used by CRM Plugins, Workflow activities, etc.  The Xrm.ts script will be the output of our TS Helper plugin!
 
 Using three files might seem like overkill for working with script web resources.  Because the CRM form rendering engine that loads all resources asynchronously, complex scripting scenarios can quickly run into issues with the order in which scripts are loaded and available. A utility script may not be available at the time the form OnLoad event fires by the CRM form scripting engine. So, a goal of this model is to ensure related resources loaded at the time we invoke our scripts. Since we use the index.html HTML web resource, our context for load is this web resource document, not the CRM form. This is definitely not a foolproof method for dealing with the asynchronous script loading, but it does offer a bit more control.
 
-Using this solution is straightforward, simply include the index.html web resource on your entity form as you would a standard CRM HTML web resource.  Once the web resource loads, we can proceed with manipulating the entity form, making WebAPI calls, etc.
+## The Template and the Tool
+
+Continue with the page [Angular Template Usage](https://github.com/jamesnovak/CrmSvcUtilTS/wiki/Angular-Template-Usage) for more details on each resource included in this template.  This page provides a bit more detail on each page within the Angular based template and how they can be used.
+
+For the TS Helper XrmToolbox plugin usage, continue with the page titled [TS Helper Utility XrmToolbox Usage and Reference](https://github.com/jamesnovak/CrmSvcUtilTS/wiki/TS-Helper-Utility-XrmToolbox-Usage-and-Reference)
