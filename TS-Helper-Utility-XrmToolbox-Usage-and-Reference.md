@@ -1,4 +1,4 @@
-# Quick Reference for the Template #
+# Reference for the Toolbox Plugin and Template #
 ## Overview ##
 A few different templating engines were investigated for this tool, but each had dependencies that were not portable.  For example, the initial tool used in templating was the Typewriter add in for Visual Studio.  This of course meant that we could not deploy as a plugin.  A few others were reviewed but nothing suited the portable need.
 
