@@ -1,5 +1,3 @@
-# TS Helper Toolbox Plugin and Template Reference #
-
 ![TS Helper Utility](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_main_list_item.png)
 
 The TypeScript Helper Utility plugin consists of two primary components: the user interface for selecting 
@@ -7,16 +5,19 @@ The TypeScript Helper Utility plugin consists of two primary components: the use
 ## Plugin User Interface ##
 Once you have everything set up, the plugin is fairly easy to use: load the list of the entities within the system, check entities for which scripts should be generated, and select Generate.
 
-During the generation process, the plugin iterates over each selected entity and its list attributes and outputs the TypeScript result based on the selected template.  A default template has been provided that has been described on the wiki page [[Angular Template Usage]].  More on the syntax of the template below.
+During the generation process, the plugin iterates over each selected entity metadata and its list attribute metadata, generating the TypeScript result based on the selected template. A default template has been provided that has been described on the wiki page [[Angular Template Usage]].  More on the syntax of the template below.
 
 The following sections outline the UI elements and how to use them.
 ### Toolbar and Listview Options 
 ![TS Heler main toolbar](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_main_ui_toolbar.png)
-Most of the toolbar elements are self explanatory so we can cover them quickly.  Close Tab is the standard XrmToolbox close tab, while Load Entities does what it says, loading the entities using the active connection. 
+Most of the toolbar elements are self explanatory so we will not dive into too much detail.
+* **Close Tab**: Standard XrmToolbox close tab
+* **Load Entities**: Loads the entities using the active CRM connection
+* **Check All** *and* **Check None**: Toggles all items in the list checked or unchecked
+* **Filter**: Filter the entity list by checking whether the Display Name of the entity contains the text entered
+* **GitHub**: Opens this wiki [[Home]] page.
 
-Once loaded, the Check All and Check None links also do what they say, toggling all items in the list checked or unchecked.  To the far right, the GitHub link takes you to the this wiki [[Home]] page.
-
-The listview will group the entities by either System or Custom entity.  You can filter the list by typing in the filter toolbar textbox.  This filter is fairly simple, just checking whether the Display Name of the entity contains the text entered.  You can also sort on each of the columns in the listview, but the list will remain grouped by System vs Custom entity.  
+Once loaded, the listview groups the entities by type, either System or Custom entity.  You can also sort on each of the columns in the listview, but the list will remain grouped by System vs Custom entity.
 
 The listview supports single selection but you can check multiple items using the checkboxes to the left.  On the bottom right, you will see a summary of the items that have been checked from the main listview labeled Checked Items.  This is just to make things easy to track if your system contains a large amount of entities.
 
@@ -25,36 +26,44 @@ The main user interface:
 
 ### Actions!
 
-The toolbar provides 2 options for generating that should be pretty self explanatory: *Generate Checked* or *Generate Selected*.  *Generate Checked* will generate the items listed in the Checked Items list.  
+The toolbar provides two options for generating your script: *Generate Checked* or *Generate Selected*.  *Generate Checked* will generate the items listed in the Checked Items list.
+
 > Note that the processing is relatively fast but a large number of selected items may take some time, depending on your machine.  
 
-If you choose *Generate Selected*, the plugin will generate your template for only the currently highlighted item in the list whether it's checked or not.  This is just a shortcut to generate a single item without having to uncheck the rest of your list.  You can also generate your script for a single item by double clicking the row in the listview. 
+If you choose *Generate Selected*, the plugin will generate your script for only the currently highlighted item in the list whether it's checked or not.  This is just a shortcut to generate a single item without having to uncheck the rest of your list. You can also generate your script for a single item by double clicking the row in the listview. 
 
-Once generated, your results will show in a simple dialog.  Here you can review the generated output to ensure everything looks good.
+Once generated, your results will pop up in a dialog.  Here you can review the generated output to ensure everything looks good.
 ![TS Helper Results](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_rendered_results.png)
 
-From here, Copy will place the results on your clipboard while Save will allow you to save to a file, and OK to close the dialog.
+The **Copy** button will place the results on your clipboard, **Save** will prompt you to save to a file, while **OK** closes the dialog.
 
-The Logging Results tab will show the logger output if Logging Level is not set to None.
+The **Logging Results** tab will show the logger output if Logging Level is not set to None.
 
 ### Filter and Project Settings 
-Additional options are available to the top right of the main screen, divided between Filter and Project settings.  
-Filter settings allow you to be more selective about which entities to load and Process.
+Additional options are available to the top right of the plugin, titled **Filter Settings** and **Project Settings**. 
+**Filter Settings** allow you to be more selective about which entities to load and generate:
+
 * **Entity Types**: filter both on initial load of the entities from CRM and during processing. Either System Only, Custom Only or Both.
 * **Entity  Filters**: Additional filters on which entities to process.  This is a collection of filter criteria that allow you to specify a `Filter Match` rule and `Filter Text`.  You can choose a `Filter Match` of exact match, Contains, Begins/Ends with, or a regular expression. The matching is case insensitive.
 
 ![TS Helper Entity Filters](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_entity_filters.png)
 
-* **Attribute Filters**:  Attribute filters operate exactly like Entity Filters.  They might be more useful, such as if you wish to exclude all attributes of a particular publisher. For example, you can filter with a `Filter Text` of `adx_` and a `Filter Match` of `StartsWith` to exclude all Adx portal attributes. A default set of system attributes have been added.
+* **Attribute Filters**:  Attribute filters operate exactly like Entity Filters.  They might be more useful, such as if you wish to exclude all attributes of a particular publisher. For example, you can filter with a `Filter Text` of `adx_` and a `Filter Match` of `StartsWith` to exclude all Adx portal attributes. A default set of system attributes have been added that we thought might be helpful.
 
-Project Settings allow you to specify some additional output values and control processing. 
-* **Logging Level**: Outputs some detailed logging if needed for template processing. 
-* **Module Name**: This is the default module name output in your Xrm.ts
+The **Project Settings** allow you to specify some additional output values and control processing. 
+* **Logging Level**: Outputs some detailed logging if needed for template processing. This can be handy if you are creating your own template
+* **Module Name**: Default module name output in your `Xrm.ts`
 * **Module Notes**: Allows for a short description to be included with the Module name
-* **Retrieve As If Published**: This is applied on the SDK call when retrieving the entity metadata
-* **Script Template**: The current template that will be applied when generating the script.  On load of the plugin, the default template is downloaded into the plugin folder.  You can change this template if you have updates and the plugin will use your updates on the next generate run
+* **Retrieve As If Published**: Flag indicating passed to the SDK call when retrieving the entity metadata
+* **Script Template**: The current template that will be applied when generating the script.  On load of the plugin, the default template is downloaded into the plugin folder.  You can change this template if you have updates and the plugin will use your updates on the next generate run.  
+> _**NOTE: If you make updates to the script template, be sure to save it in a safe location so it will not be overwritten!**_
 
-## Template syntax
+## Template overview
+
+In the wiki page [[Angular Template Usage]], we provided some detail on the usage of the default Angular based template.  The template includes a general framework of scripts for making WebAPI calls while the plugin will generate entity specific classes and interfaces for "strongly typed" scripting. 
+
+If this model works, then you should not need to make any changes to the template. If you would like to make updates, you can modify a copy of the template and use that version when generating your scripts.  Or, you can use the tool to generate output that just provides a bit of information about your entities!
+
 A few different templating engines were investigated for this tool, but each had dependencies that were not portable.  For example, the initial tool used in templating was the Typewriter add in for Visual Studio.  This of course meant that we could not deploy as a plugin.  A few others were reviewed but nothing suited the portable need.
 
 So we wrote a very simple template model that relies on Xml and some regular expressions to get this done. The template itself is an Xml file with a simple structure:  
@@ -96,139 +105,4 @@ Eac
 {#attr api(SchemaName)#} - requires special formatting for the WebAPI calls to work
                          NOTE: only applies to the attribute SchemaName
 
-
-
-EntityMetadata attributes
-* ActivityTypeMask
-* Attributes
-* AutoRouteToOwnerQueue
-* CanTriggerWorkflow
-* Description
-* DisplayCollectionName
-* DisplayName
-* EntityHelpUrlEnabled
-* EntityHelpUrl
-* IsDocumentManagementEnabled
-* IsOneNoteIntegrationEnabled
-* IsInteractionCentricEnabled
-* IsKnowledgeManagementEnabled
-* IsSLAEnabled
-* IsBPFEntity
-* IsDocumentRecommendationsEnabled
-* AutoCreateAccessTeams
-* IsActivity
-* IsActivityParty
-* IsAuditEnabled
-* IsAvailableOffline
-* IsChildEntity
-* IsAIRUpdated
-* IsValidForQueue
-* IsConnectionsEnabled
-* IconLargeName
-* IconMediumName
-* IconSmallName
-* IsCustomEntity
-* IsBusinessProcessEnabled
-* IsCustomizable
-* IsRenameable
-* IsMappable
-* IsDuplicateDetectionEnabled
-* CanCreateAttributes
-* CanCreateForms
-* CanCreateViews
-* CanCreateCharts
-* CanBeRelatedEntityInRelationship
-* CanBePrimaryEntityInRelationship
-* CanBeInManyToMany
-* CanEnableSyncToExternalSearchIndex
-* SyncToExternalSearchIndex
-* CanModifyAdditionalSettings
-* CanChangeHierarchicalRelationship
-* IsOptimisticConcurrencyEnabled
-* ChangeTrackingEnabled
-* CanChangeTrackingBeEnabled
-* IsImportable
-* IsIntersect
-* IsMailMergeEnabled
-* IsManaged
-* IsEnabledForCharts
-* IsEnabledForTrace
-* IsValidForAdvancedFind
-* IsVisibleInMobile
-* IsVisibleInMobileClient
-* IsReadOnlyInMobileClient
-* IsOfflineInMobileClient
-* DaysSinceRecordLastModified
-* MobileOfflineFilters
-* IsReadingPaneEnabled
-* IsQuickCreateEnabled
-* LogicalName
-* ManyToManyRelationships
-* ManyToOneRelationships
-* OneToManyRelationships
-* ObjectTypeCode
-* OwnershipType
-* PrimaryNameAttribute
-* PrimaryImageAttribute
-* PrimaryIdAttribute
-* Privileges
-* RecurrenceBaseEntityLogicalName
-* ReportViewName
-* SchemaName
-* IntroducedVersion
-* IsStateModelAware
-* EnforceStateTransitions
-* EntityColor
-* Keys
-* LogicalCollectionName
-* CollectionSchemaName
-* EntitySetName
-* IsEnabledForExternalChannels
-* IsPrivate
-* UsesBusinessDataLabelTable
-* IsLogicalEntity
-* MetadataId
-* HasChanged
-* ExtensionData
-
-AttributeMetadata attributes
-* AttributeOf
-* AttributeType
-* AttributeTypeName
-* ColumnNumber
-* Description
-* DisplayName
-* DeprecatedVersion
-* IntroducedVersion
-* EntityLogicalName
-* IsAuditEnabled
-* IsCustomAttribute
-* IsPrimaryId
-* IsPrimaryName
-* IsValidForCreate
-* IsValidForRead
-* IsValidForUpdate
-* CanBeSecuredForRead
-* CanBeSecuredForCreate
-* CanBeSecuredForUpdate
-* IsSecured
-* IsRetrievable
-* IsFilterable
-* IsSearchable
-* IsManaged
-* IsGlobalFilterEnabled
-* IsSortableEnabled
-* LinkedAttributeId
-* LogicalName
-* IsCustomizable
-* IsRenameable
-* IsValidForAdvancedFind
-* RequiredLevel
-* CanModifyAdditionalSettings
-* SchemaName
-* IsLogical
-* InheritsFrom
-* SourceType
-* MetadataId
-* HasChanged
-* ExtensionData
+The wiki page [[Metadata Property Reference]] provides a list of all Entity and Attribute Metadata properties available within your script.
