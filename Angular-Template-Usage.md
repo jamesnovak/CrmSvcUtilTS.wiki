@@ -106,12 +106,26 @@ This interface defines what will be passed to the WebAPI service calls and what 
 		emailaddress3?: string  
 		...
 
-#### interface implementing all of the attributes for the entity 
+#### interface implementing all of the attributes for the entity
+The reason for two values is that the WebAPI calls expect Lookups to be formatted differently.  For example, below you see `slaid` and `_slaid_value`.  This class can be used for intellisense within your script, such as with an Xrm.Page.getAttrite() call.
 
 	export class AccountAttributes {
-		preferredcontactmethodcodename: IAttribName = { name:"preferredcontactmethodcodename", api_name:"preferredcontactmethodcodename" } 
+		slaid: IAttribName = { name:"slaid", api_name:"_slaid_value" } 
 		emailaddress3: IAttribName = { name:"emailaddress3", api_name:"emailaddress3" } 
 		...
+
+#### class extending Entity
+This class will contain the data that is passed to the WebAPI methods for create, updated, etc.  It contains a constructor that initializes all relevant values.
+
+	export class Account extends Entity {
+		public address1_upszone:string;
+		public address2_addressid:string;
+		...
+		constructor(initData?: IAccount) {
+			super("accounts");
+			if (initData == undefined) { return; } 
+      			this.id = initData.accountid;
+			...
 
 ## Your app.ts/app.js
 
