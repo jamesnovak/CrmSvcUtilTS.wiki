@@ -25,7 +25,9 @@ The main user interface:
 
 The toolbar provides 2 options for rendering that should be pretty self explanatory: Render Checked or Render Selected.  Render Checked will render the items listed in the Checked Items list.  
 > Note that the processing is relatively fast but a large number of selected items may take some time, depending on your machine.  
+The Render Selected will render only the currently highlighted item in the list whether it's checked or not.  This is just a shortcut to render a single item without having to uncheck the rest of your list.  You can also kick off rendering a single item by double clicking the row in the listview. 
 
+Once rendered 
 
 ### Filter and Project Settings 
 
