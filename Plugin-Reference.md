@@ -17,6 +17,10 @@ Most of the toolbar elements are self explanatory so we will not dive into too m
 * **Filter**: Filter the entity list by checking whether the Display Name of the entity contains the text entered
 * **GitHub**: Opens this wiki [[Home]] page.
 
+In addition to the plugin toolbar, you can also access the main toolbar extensions for the wiki homepage and the issue reporting page.
+
+![TS Helper Submit Issue](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_submit_issue.png)
+
 Once loaded, the listview groups the entities by type, either System or Custom entity.  You can also sort on each of the columns in the listview, but the list will remain grouped by System vs Custom entity.
 
 The listview supports single selection but you can check multiple items using the checkboxes to the left.  On the bottom right, you will see a summary of the items that have been checked from the main listview labeled Checked Items.  This is just to make things easy to track if your system contains a large amount of entities.
