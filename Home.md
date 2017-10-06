@@ -21,6 +21,6 @@ Using three files might seem like overkill for working with script web resources
 
 ## The Template and the XrmToolbox Plugin
 
-Continue with the page [[Angular Template Usage]] for more details on the resource highlighted above and the Angular based template. This page provides a bit more detail on each component Angular based model, how they can be used, and some examples.
+Continue with the page [[Angular Template Reference]] for more details on the resource highlighted above and the Angular based template. This page provides a bit more detail on each component Angular based model, how they can be used, and some examples.
 
-For the TS Helper XrmToolbox plugin usage, continue with the page titled [[TS Helper Utility XrmToolbox Usage and Reference]].  This provides information on how to use the plugin and it various options and how to create your own templates from the CRM entities and attributes.
+For the TS Helper XrmToolbox plugin usage, continue with the page titled [[Plugin Reference]].  This provides information on how to use the plugin and it various options and how to create your own templates from the CRM entities and attributes.
