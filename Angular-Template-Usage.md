@@ -90,9 +90,28 @@ An additional class abstract class Entity is included that each generated CRM en
 		constructor(public route: string, public id?: string) { }
 	}
 
-Each entity selected for generation will include the following:
-* interface extending `IRetrieveMultipleData<>`
+Each entity selected for generation will include specific components.  Using Account as an example:
+
+#### interface extending `IRetrieveMultipleData<T>`  
+This interface ensures that we have the proper format for the WebAPI retrieve calls
+
 	export interface IAccounts extends IRetrieveMultipleData<IAccount> {}
+
+#### interface specific to the entity
+This interface defines what will be passed to the WebAPI service calls and what will be returned as the result.
+
+	export interface IAccount {  
+		[key: string]: string | number  
+		preferredcontactmethodcodename?: number  
+		emailaddress3?: string  
+		...
+
+#### interface implementing all of the attributes for the entity 
+
+	export class AccountAttributes {
+		preferredcontactmethodcodename: IAttribName = { name:"preferredcontactmethodcodename", api_name:"preferredcontactmethodcodename" } 
+		emailaddress3: IAttribName = { name:"emailaddress3", api_name:"emailaddress3" } 
+		...
 
 ## Your app.ts/app.js
 
