@@ -28,7 +28,7 @@ Once complete, simply add the index.html web resource to the correct CRM form.
 You can download a copy of the index.html sample here: [index.html](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Samples/index.html)
 
 ## Xrm.ts/Xrm.js
-Your Xrm.ts will render an Xrm.js via the TypeScript compiler, but we will discuss the TypeScript Xrm.ts.  This file is a bit more complex.  The Xrm.ts provides base TypeScript interfaces, classes, and methods that primarily focus on WebAPI calls.  All interfaces, classes, etc are contained within a common TypeScript module definition.   For example, using the Account system entity, our module would be named `MCS.Account`.
+Your Xrm.ts will generate an Xrm.js via the TypeScript compiler, but we will discuss the TypeScript Xrm.ts.  This file is a bit more complex.  The Xrm.ts provides base TypeScript interfaces, classes, and methods that primarily focus on WebAPI calls.  All interfaces, classes, etc are contained within a common TypeScript module definition.   For example, using the Account system entity, our module would be named `MCS.Account`.
 
 The interfaces outline the expected classes and their functional definition in TypeScript.  Our initial template includes the following predefined interfaces: 
 
