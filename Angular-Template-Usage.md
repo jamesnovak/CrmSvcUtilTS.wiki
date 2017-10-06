@@ -1,1 +1,98 @@
 # Angular Template Usage
+
+Using this solution is straightforward: simply include the index.html web resource on your entity form as you would a standard CRM HTML web resource.  Once the web resource loads, we can proceed with manipulating the entity form, making WebAPI calls, etc.
+
+## Your Index.html
+The index.html web resource can be very simple.  It follows the Angular model of tagging the ng-app and the ng-controller. Here is an example of an entire index.html file: 
+
+     <html ng-app="app">    
+     <head>    
+         <meta charset="utf-8" />    
+         <script src="../../ClientGlobalContext.js.aspx" type="text/javascript"></script>    
+         <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.6.1/angular.min.js"></script>    
+         <script src="Xrm.js"></script>
+         <script src="app.js"></script>
+     </head>    
+     <body>    
+         <div ng-controller="mainCtrl"></div>      
+     </body>    
+     </html>    
+
+This minimal bit of HTML is all we need to load the Angular libraries, our generated Xrm.js, and our app.js.  In our situation, we are using relative "virtual" folder paths in our web resource naming.  For example, "new_/entity/Xrm.js". This means that our reference to Xrm.js is in the same "folder" as index.html but we need to provide relative paths for the Client Context script that provides the Xrm.Page context.
+
+Once complete, simply add the index.html web resource to the correct CRM form.
+
+## Your Xrm.ts/Xrm.js
+Your Xrm.ts will render an Xrm.js via the TypeScript compiler, but we will discuss the TypeScript Xrm.ts.  This file is a bit more complex.  The Xrm.ts provides base TypeScript interfaces, classes, and methods that primarily focus on WebAPI calls.  Predefined interfaces include: 
+
+### interface IRetrieveMultipleData<T>
+Outlines methods for entity objects passed to the WebAPI calls. Each entity referenced in your script will implement this interface.
+
+	export interface IRetrieveMultipleData<T> {
+		'@odata.context': string,
+		value: T[]
+	}
+
+### interface IWebApi
+Outlines methods for the standard WebAPI methods
+
+	export interface IWebApi {
+		retrieve<T>(e: Entity, params?: IParams, formattedValues?: boolean): ng.IHttpPromise<T>;
+		retrieveNext<T>(e: Entity, nextLinkUrl: string, formattedValues?: boolean): ng.IHttpPromise<T>;
+		create<T>(e: Entity, formattedValues?: boolean, returnRecord?: boolean): ng.IHttpPromise<T>;
+		retrieveMultiple<T>(e: Entity, params?: IParams, formattedValues?: boolean, returnRecord?: boolean): ng.IHttpPromise<T>;
+		update<T>(e: Entity, route: string, id: string): ng.IHttpPromise<T>;
+		remove<T>(e: Entity): ng.IHttpPromise<T>;
+		fetch<T>(e: Entity, fetchXml: string, formattedValues?: boolean): ng.IHttpPromise<T>;
+		setUrl(crmurl: string): void;
+		getConfig(formattedValues?: boolean, returnRecord?: boolean): any;
+	}
+
+### interface IParams
+Helper interface for passing parameters to the WebAPI calls.
+
+	export interface IParams {
+		$select?: string;
+		$filter?: string;
+		$orderby?: string;
+		$top?: string;
+		$expand?: string;
+		[key: string]: string;
+	}
+
+### interface IUtils
+Various helper methods used within the app.ts
+
+	export interface IUtils {
+		formatDate(dateVal: string): string;
+		getFormattedValue(entity:any, attribute:string): string;
+		isNullUndefinedEmpty(value: any): boolean;
+		padLeadingZeros(num: number, precision: number): string;
+		cleanGuid(guid: string, removeDashes?: boolean): string;
+        reopenForm(entityName: string, entityId: string): void;
+        MarkAllFieldReadOnly(): void;
+	}
+
+### interface IAttribName
+Helper method for the attribute name vs escaped name required by the WebAPI call
+
+	export interface IAttribName {
+		name: string,
+		api_name:string
+	}
+
+Each of these interfaces are implemented in the same Xrm.ts and are available to your app.ts.  
+
+### Generated Entities 
+An additional class abstract class Entity is included that each generated CRM entity will extend.
+
+	export abstract class Entity {
+		constructor(public route: string, public id?: string) { }
+	}
+
+Each entity selected for generation will include the following:
+* interface extending `IRetrieveMultipleData<>`
+	export interface IAccounts extends IRetrieveMultipleData<IAccount> {}
+
+## Your app.ts/app.js
+
