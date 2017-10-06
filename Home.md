@@ -3,6 +3,8 @@
 ## Overview
 TypeScript Helper Class Utility (TS Helper) XrmToolbox plugin is intended to help developers generate TypeScript code to assist with complex CRM form and Web Resource scripting. We took a page out of the CRMSVCUTIL playbook and provide a method to generate TypeScript objects based on entities within your solution. While the CRMSVCUTIL Naming Provider extensions allow overriding the code generation output, we are provide a very simple templating tool to generate your TypeScript objects.  The resulting TypeScript objects are then used as part of an Angular based TypeScript framework.
 
+> _NOTE: Please let us know if you have any issues with the information and examples provided. As we receive feedback (bugs!) and refine the plugin/templates/scripts and work on additional script models, we will be updating these and other pages. All feedback is welcome and extremely helpful!_
+
 ## Angular Template
 The initial release of the TS Helper plugin includes a template TypeScript leveraging the Angular framework with a focus on simplifying CRM WebAPI calls using generated entity script objects.  It also includes some helper scripts for working within a CRM form or web resource.
 
@@ -17,8 +19,8 @@ The Angular based template consists of 3 main files:
 
 Using three files might seem like overkill for working with script web resources.  Because the CRM form rendering engine that loads all resources asynchronously, complex scripting scenarios can quickly run into issues with the order in which scripts are loaded and available. A utility script may not be available at the time the form OnLoad event fires by the CRM form scripting engine. So, a goal of this model is to ensure related resources loaded at the time we invoke our scripts. Since we use the index.html HTML web resource, our context for load is this web resource document, not the CRM form. This is definitely not a foolproof method for dealing with the asynchronous script loading, but it does offer a bit more control.
 
-## The Template and the Tool
+## The Template and the XrmToolbox Plugin
 
-Continue with the page [[Angular Template Usage]] for more details on each resource included in this template.  This page provides a bit more detail on each page within the Angular based template and how they can be used.
+Continue with the page [[Angular Template Usage]] for more details on the resource highlighted above and the Angular based template. This page provides a bit more detail on each component Angular based model, how they can be used, and some examples.
 
-For the TS Helper XrmToolbox plugin usage, continue with the page titled [[TS Helper Utility XrmToolbox Usage and Reference]].
+For the TS Helper XrmToolbox plugin usage, continue with the page titled [[TS Helper Utility XrmToolbox Usage and Reference]].  This provides information on how to use the plugin and it various options and how to create your own templates from the CRM entities and attributes.
