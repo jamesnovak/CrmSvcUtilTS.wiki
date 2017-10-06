@@ -2,25 +2,30 @@
 
 Using this solution is straightforward: simply include the index.html web resource on your entity form as you would a standard CRM HTML web resource.  Once the web resource loads, we can proceed with manipulating the entity form, making WebAPI calls, etc.
 
+Samples of each are included in the [Samples](/jamesnovak/CrmSvcUtilTS/blob/master/Samples/) folder.
+
 ## Index.html
 The index.html web resource can be very simple.  It follows the Angular model of tagging the ng-app and the ng-controller. Here is an example of an entire index.html file: 
 
-     <html ng-app="app">    
-     <head>    
-         <meta charset="utf-8" />    
-         <script src="../../ClientGlobalContext.js.aspx" type="text/javascript"></script>    
-         <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.6.1/angular.min.js"></script>    
-         <script src="Xrm.js"></script>
-         <script src="app.js"></script>
-     </head>    
-     <body>    
-         <div ng-controller="mainCtrl"></div>      
-     </body>    
-     </html>    
+	<html ng-app="app">
+	<head>
+		 <meta charset="utf-8" />
+		 <script src="../../ClientGlobalContext.js.aspx" type="text/javascript"></script>
+		 <script src="../../../../_static/_common/scripts/jquery-2.1.1.min.js" type="text/javascript"></script>
+		 <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.6.1/angular.min.js"></script>
+		 <script src="Xrm.js"></script>
+		 <script src="app.js"></script>
+	</head>
+	<body>
+		<div ng-controller="mainCtrl"></div>
+	</body>
+	</html>   
 
 This minimal bit of HTML is all we need to load the Angular libraries, our generated Xrm.js, and our app.js.  In our situation, we are using relative "virtual" folder paths in our web resource naming.  For example, "new_/entity/Xrm.js". This means that our reference to Xrm.js is in the same "folder" as index.html but we need to provide relative paths for the Client Context script that provides the Xrm.Page context.
 
 Once complete, simply add the index.html web resource to the correct CRM form.
+
+You can download a copy of the index.html sample here: [index.html](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Samples/index.html)
 
 ## Xrm.ts/Xrm.js
 Your Xrm.ts will render an Xrm.js via the TypeScript compiler, but we will discuss the TypeScript Xrm.ts.  This file is a bit more complex.  The Xrm.ts provides base TypeScript interfaces, classes, and methods that primarily focus on WebAPI calls.  All interfaces, classes, etc are contained within a common TypeScript module definition.   For example, using the Account system entity, our module would be named `MCS.Account`.
@@ -94,12 +99,12 @@ An additional class abstract class Entity is included that each generated CRM en
 
 Each entity selected for generation will include specific components.  Using Account as an example:
 
-#### interface extending `IRetrieveMultipleData<T>`  
+#### _interface extending `IRetrieveMultipleData<T>`_
 This interface ensures that we have the proper format for the WebAPI retrieve calls
 
 	export interface IAccounts extends IRetrieveMultipleData<IAccount> {}
 
-#### interface specific to the entity
+#### _interface specific to the entity_
 This interface defines what will be passed to the WebAPI service calls and what will be returned as the result.
 
 	export interface IAccount {  
@@ -108,7 +113,7 @@ This interface defines what will be passed to the WebAPI service calls and what 
 		emailaddress3?: string  
 		...
 
-#### interface implementing all of the attributes for the entity
+#### _interface implementing all entity attributes_
 The reason for two values is that the WebAPI calls expect Lookups to be formatted differently.  For example, below you see `slaid` and `_slaid_value`.  This class can be used for intellisense within your script, such as with an Xrm.Page.getAttrite() call.
 
 	export class AccountAttributes {
@@ -116,7 +121,7 @@ The reason for two values is that the WebAPI calls expect Lookups to be formatte
 		emailaddress3: IAttribName = { name:"emailaddress3", api_name:"emailaddress3" } 
 		...
 
-#### class extending Entity
+#### _class extending Entity_
 This class will contain the data that is passed to the WebAPI methods for create, updated, etc.  It contains a constructor that initializes all relevant values.
 
 	export class Account extends Entity {
@@ -128,7 +133,7 @@ This class will contain the data that is passed to the WebAPI methods for create
 			if (initData == undefined) { return; } 
       			this.id = initData.accountid;
 			...
-You can download a 
+You can download the Account example here: [Xrm.ts](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Samples/Xrm.ts)
 ## app.ts/app.js
 The app.ts will compile to app.js, just as the Xrm.ts/Xrm.js.  This contains the business logic that you would like to apply on the entity form. Continuing with the Account example, we might want to perform some simple operations on the CRM form like pre populating an attribute value or provide a complex user interface, such as aggregating data from related records.
 The app.ts requires initialization of the angular app and controller, as with standard Angular scripts. 
