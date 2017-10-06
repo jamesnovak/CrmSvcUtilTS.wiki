@@ -4,7 +4,7 @@ Using this solution is straightforward: simply include the index.html web resour
 
 Samples of each are included in the [Samples](/jamesnovak/CrmSvcUtilTS/blob/master/Samples/) folder.
 
-> Please let us know if you have any issues with the information and examples provided. As we refine the script, receive feedback (bigs!), and work on additional script models, we will be updating these and other pages.  All feedback is welcome and extremely helpful!
+> _NOTE: Please let us know if you have any issues with the information and examples provided. As we refine the script, receive feedback (bugs!), and work on additional script models, we will be updating these and other pages.  All feedback is welcome and extremely helpful!_
 
 ## Index.html
 The index.html web resource can be very simple.  It follows the Angular model of tagging the ng-app and the ng-controller. Here is an example of an entire index.html file: 
@@ -174,14 +174,15 @@ When our index.html loads, our app.js will include the above lines which will ki
 
 If you need to perform additional work, such as calling WebAPI methods, you can make those calls from within the constructor in response to an event.  For example, if you wanted to retrieve a list of Tasks related to the Account, you could make a WebAPI call on load using the existing scripts.  Our generated Xrm.ts includes entities classes and interfaces for Task, so we can make the call for Tasks related to the Account using the following.  
 
+	var acct: account_entity = this.getAccount();
 	var t: TaskAttributes = new TaskAttributes();
-	var filterString = t.regardingobjectid.api_name + " eq " + this.utils.cleanGuid(_account.entityId) + " and statecode eq 1";
+	var filterString = t.regardingobjectid.api_name + " eq " + this.utils.cleanGuid(acct.entityId) + " and statecode eq 1";
 
 	var params: IParams = {
 		$select: t.subject.api_name,
 		$filter: filterString
 	};
-	_account.$webapi.retrieveMultiple<ITasks>(new Task(), params)
+	acct.$webapi.retrieveMultiple<ITasks>(new Task(), params)
 		.then((respItems) => {
 		var vals: any = respItems.data.value;
 			for (let val of vals) {
