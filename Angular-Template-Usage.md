@@ -4,6 +4,8 @@ Using this solution is straightforward: simply include the index.html web resour
 
 Samples of each are included in the [Samples](/jamesnovak/CrmSvcUtilTS/blob/master/Samples/) folder.
 
+> Please let us know if you have any issues with the information and examples provided. As we refine the script, receive feedback (bigs!), and work on additional script models, we will be updating these and other pages.  All feedback is welcome and extremely helpful!
+
 ## Index.html
 The index.html web resource can be very simple.  It follows the Angular model of tagging the ng-app and the ng-controller. Here is an example of an entire index.html file: 
 
@@ -142,7 +144,7 @@ The app.ts first requires setting up the containing module.  To keep things simp
 
     module MCS.Account
 
-We next need to create a class that will wrap the work on the Account entity that will be instantiated by the Angular engine.  For a really simple example, we can create a class named account_entity.  This class will provide a constructor that Angular will invoke that provides objects we will need to do our work.  We can also set up some public fields on this class to make our work easier. With our Account, we have  
+We next need to create a class that will wrap the work on the Account entity that will be instantiated by the Angular engine.  As a really simple example, we can create a class named account_entity. This class will provide a constructor that Angular will invoke that provides objects we will need to do our work.  We can also set up some public fields on this class to make our work easier.  And in the constructor, we can perform some simple form manipulation.  With our Account, we have  
 
 	export class account_entity
 	{
@@ -152,11 +154,16 @@ We next need to create a class that will wrap the work on the Account entity tha
 		public $webapi: IWebApi;	// A generated service for doing webapi calls against CRM
 		public utils: Utils;		// set up reusable utils object
 
-                constructor(public $scope?: any, public $http?: ng.IHttpService, public $interval?: ng.IIntervalService) {
-                ...
+		constructor(public $scope?: any, public $http?: ng.IHttpService, public $interval?: ng.IIntervalService) {
+			// disable the Name field 
+			var attribs: MCS.Account.AccountAttributes = new MCS.Account.AccountAttributes();
+			parent.Xrm.Page.getControl(attribs.name.name).setDisabled(false);
                 }
                 ...
         }
+
+Note that because this is within the context of index.html, an inline web resource, we need to call `parent.Xrm.Page` in order to gain access to the form scripting API.
+
 The constructor arguments will depend on what you require from Angular.  For example, we include `public $interval?: ng.IIntervalService` that allows us to perform timed work using the built in Angular tools like $interval().
 
 The next step requires initialization of the angular app and controller, as with standard Angular scripts. Now that we have the constructor on our account_entity object, we know how to request initialization from Angular.  Our setup of the Account example looks like:
@@ -167,27 +174,23 @@ When our index.html loads, our app.js will include the above lines which will ki
 
 If you need to perform additional work, such as calling WebAPI methods, you can make those calls from within the constructor in response to an event.  For example, if you wanted to retrieve a list of Tasks related to the Account, you could make a WebAPI call on load using the existing scripts.  Our generated Xrm.ts includes entities classes and interfaces for Task, so we can make the call for Tasks related to the Account using the following.  
 
-            var t: TaskWebAPI = a.taskWebApi;
+	var t: TaskAttributes = new TaskAttributes();
+	var filterString = t.regardingobjectid.api_name + " eq " + this.utils.cleanGuid(_account.entityId) + " and statecode eq 1";
 
-            var filterString = t._regardingobjectid_value + " eq " + this.utils.cleanGuid(a.entityId) + " and statecode eq 1";
+	var params: IParams = {
+		$select: t.subject.api_name,
+		$filter: filterString
+	};
+	_account.$webapi.retrieveMultiple<ITasks>(new Task(), params)
+		.then((respItems) => {
+		var vals: any = respItems.data.value;
+			for (let val of vals) {
+				var task: ITask = val;
+				// do your work here!
+				parent.Xrm.Utility.alertDialog(task.subject, null);
+			}
+		});
 
-            var params: IParams = {
-                $select: t.subject,
-                $filter: filterString,
-                $top: "1",
-                $count: "true"
-            };
-
-            a.$webapi.retrieveMultiple<ITasks>(new Task(), params)
-                .then((resp) => {
-                    var recordCount: number = parseInt(resp.data["@odata.count"], 10);
-                    if (a.$scope.completedTaskCount == null) {
-                        a.$scope.completedTaskCount = recordCount;
-                    }
-                    if (a.$scope.completedTaskCount != recordCount) {
-                        a.$scope.completedTaskCount = recordCount;
-                        parent.Xrm.Page.data.refresh(false);
-                    }
-                });
+This might be kind of an annoying example with all of the alerts, but it should demonstrate how to complete a simple WebAPI retrieve using the scripts provided in the template.
 
 You can download a copy of the app.js sample here: [app.js](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Samples/app.js)
