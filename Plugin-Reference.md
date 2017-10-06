@@ -64,7 +64,7 @@ In the wiki page [[Angular Template Reference]], we provided some detail and bac
 
 If this model works, then you should not need to make any changes to the template. If you would like to make updates, you can modify a copy of the template and use that version when generating your scripts.  Or, you can use the tool to generate output that just provides a bit of information about your entities!
 
-A few different templating engines were investigated for this tool, but each had dependencies that were not portable.  For example, the initial tool used in templating was the Typewriter add in for Visual Studio.  This of course meant that we could not deploy as a plugin.  A few others were reviewed but nothing suited the portable need.
+A few different templating engines were investigated for this tool, but each had dependencies that were not portable. For example, Brendon initially wrote this templating tool as a windows application with a dependency on the Typewriter add in for Visual Studio.  This of course meant that we could not deploy as a plugin.  A few others were reviewed but nothing suited the portable need.
 
 So we wrote a very simple template model that relies on Xml and some regular expressions to get this done. The template itself is an Xml file with a simple structure:  
 
@@ -105,4 +105,4 @@ Eac
 {#attr api(SchemaName)#} - requires special formatting for the WebAPI calls to work
                          NOTE: only applies to the attribute SchemaName
 
-The wiki page [[Template Reference - Entity and Attribute Metadata Properties]] provides a list of all Entity and Attribute Metadata properties available within your script.
+The wiki page [[Template Reference]] provides a list of all Entity and Attribute Metadata properties available within your script.
