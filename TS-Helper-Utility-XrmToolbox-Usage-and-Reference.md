@@ -30,12 +30,16 @@ The Render Selected will render only the currently highlighted item in the list 
 
 Once rendered, your results will show in a simple dialog.  Here you can review the rendered output to ensure everything looks good.
 ![TS Helper Results](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_rendered_results.png)
-  
 
+From here, Copy will place the results on your clipboard while Save will allow you to save to a file, and OK to close the dialog.
 
 ### Filter and Project Settings 
-
-
+Additional options are available to the top right of the main screen, divided between Filter and Project settings.  
+Filter settings allow you to be more selective about which entities to load and Process.
+* **Entity Types**: filter both on initial load of the entities from CRM and during processing. Either System Only, Custom Only or Both.
+* **Entity  Filters**: Additional filters on which entities to process.  This is a collection of filter criteria that allow you to specify a `Filter Match` rule and `Filter Text`.  You can choose a `Filter Match` of exact match, Contains, Begins/Ends with, or a regular expression. The matching is case insensitive.
+![TS Helper Entity Filters](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_entity_filters.png)
+* **Attribute Filters**:  Attribute filters operate exactly like Entity Filters.  They might be more useful, such as if you wish to exclude all attributes of a particular publisher. For example, you can filter with a `Filter Text` of `adx_` and a `Filter Match` of `StartsWith` to exclude all Adx portal attributes. A default set of system attributes have been added.
 
 ## Template syntax
 A few different templating engines were investigated for this tool, but each had dependencies that were not portable.  For example, the initial tool used in templating was the Typewriter add in for Visual Studio.  This of course meant that we could not deploy as a plugin.  A few others were reviewed but nothing suited the portable need.
