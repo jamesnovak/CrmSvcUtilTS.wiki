@@ -1,5 +1,3 @@
-# Angular Template Usage
-
 Using this solution is straightforward: simply include the index.html web resource on your entity form as you would a standard CRM HTML web resource.  Once the web resource loads, we can proceed with manipulating the entity form, making WebAPI calls, etc.
 
 Samples of each are included in the [Samples](/jamesnovak/CrmSvcUtilTS/blob/master/Samples/) folder.
