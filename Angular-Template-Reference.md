@@ -1,5 +1,7 @@
 Using this solution is straightforward: simply include the index.html web resource on your entity form as you would a standard CRM HTML web resource.  Once the web resource loads, we can proceed with manipulating the entity form, making WebAPI calls, etc.
 
+Setting up your various templates involves a few steps.  This section will provide explanations and samples for each of the components.
+
 Samples of each are included in the [Samples](/jamesnovak/CrmSvcUtilTS/blob/master/Samples/) folder.
 
 > _NOTE: Please let us know if you have any issues with the information and examples provided. As we refine the script, receive feedback (bugs!), and work on additional script models, we will be updating these and other pages.  All feedback is welcome and extremely helpful!_
