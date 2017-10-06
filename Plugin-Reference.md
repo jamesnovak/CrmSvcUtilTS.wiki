@@ -5,7 +5,7 @@ The TypeScript Helper Utility plugin consists of two primary components: the use
 ## Plugin User Interface ##
 Once you have everything set up, the plugin is fairly easy to use: load the list of the entities within the system, check entities for which scripts should be generated, and select Generate.
 
-During the generation process, the plugin iterates over each selected entity metadata and its list attribute metadata, generating the TypeScript result based on the selected template. A default template has been provided that has been described on the wiki page [[Angular Template Usage]].  More on the syntax of the template below.
+During the generation process, the plugin iterates over each selected entity metadata and its list attribute metadata, generating the TypeScript result based on the selected template. A default template has been provided that has been described on the wiki page [[Angular Template Reference]].  More on the syntax of the template below.
 
 The following sections outline the UI elements and how to use them.
 ### Toolbar and Listview Options 
@@ -60,7 +60,7 @@ The **Project Settings** allow you to specify some additional output values and 
 
 ## Template overview
 
-In the wiki page [[Angular Template Usage]], we provided some detail on the usage of the default Angular based template.  The template includes a general framework of scripts for making WebAPI calls while the plugin will generate entity specific classes and interfaces for "strongly typed" scripting. 
+In the wiki page [[Angular Template Reference]], we provided some detail and background on the default Angular based template. The template includes a general framework of scripts for making WebAPI calls while the plugin will generate entity specific classes and interfaces for "strongly typed" scripting. 
 
 If this model works, then you should not need to make any changes to the template. If you would like to make updates, you can modify a copy of the template and use that version when generating your scripts.  Or, you can use the tool to generate output that just provides a bit of information about your entities!
 
