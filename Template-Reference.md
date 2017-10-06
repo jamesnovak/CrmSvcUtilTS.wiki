@@ -51,9 +51,9 @@ For attribute properties, we provide some additional special output values.
 * **`{#attr api(SchemaName)#}`** - requires special formatting for Lookup attribute properties for the WebAPI calls.  For example, the attribute `createdby` will be formatted named `_createdby_value` for the WebAPI query.
 > NOTE: only applies to the attribute SchemaName
 
-The full Xml of the default Angular based template can be reviewed here: [https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Samples/Angular.Xrm.ts.xml](Angular.Xrm.ts.xml). You will see that the bulk of the template consists of the Angular scripts and the actual templated properties is relatively small.
+The full Xml of the default Angular based template can be reviewed here: [Angular.Xrm.ts.xml](/jamesnovak/CrmSvcUtilTS/blob/master/Samples/Angular.Xrm.ts.xml). You will see that the bulk of the template consists of the Angular scripts and the actual templated properties is relatively small.
 
-For a much simpler example, you can refer to the sample template [https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Samples/Xrm.Template.Sample.xml](Xrm.Template.Sample.xml).  This sample will simply generate a few entity property values and attribute property values in a list.  This is the entire contents:
+For a much simpler example, you can refer to the sample template [Xrm.Template.Sample.xml](/jamesnovak/CrmSvcUtilTS/blob/master/Samples/Xrm.Template.Sample.xml).  This sample will simply generate a few entity property values and attribute property values in a list.  This is the entire contents:
 
 	<template>
 	  <entity>
@@ -72,8 +72,8 @@ You can see the entity properties usage, the attribute properties usage, and som
 		Attribute Schema Name: administratorid	For WebAPI: _administratorid_value	Data Type: string  
 
 
-## Properties Reference 
+## Properties Reference
 For a list of available property values, you can refer to the SDK Online.  
-Entity metadata properties:  [https://msdn.microsoft.com/en-us/library/microsoft.xrm.sdk.metadata.entitymetadata.aspx](EntityMetadata Class)
+Entity metadata properties:  [EntityMetadata Class](https://msdn.microsoft.com/en-us/library/microsoft.xrm.sdk.metadata.entitymetadata.aspx)
 
-Attribute metadata properties: [https://msdn.microsoft.com/en-us/library/microsoft.xrm.sdk.metadata.attributemetadata.aspx](AttributeMetadata Class)
+Attribute metadata properties: [AttributeMetadata Class](https://msdn.microsoft.com/en-us/library/microsoft.xrm.sdk.metadata.attributemetadata.aspx)
