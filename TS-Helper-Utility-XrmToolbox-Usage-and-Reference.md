@@ -105,4 +105,4 @@ Eac
 {#attr api(SchemaName)#} - requires special formatting for the WebAPI calls to work
                          NOTE: only applies to the attribute SchemaName
 
-The wiki page [[Metadata Property Reference]] provides a list of all Entity and Attribute Metadata properties available within your script.
+The wiki page [[Template Reference - Entity and Attribute Metadata Properties]] provides a list of all Entity and Attribute Metadata properties available within your script.
