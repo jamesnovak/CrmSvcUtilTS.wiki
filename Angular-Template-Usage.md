@@ -136,5 +136,26 @@ This class will contain the data that is passed to the WebAPI methods for create
 You can download the Account example here: [Xrm.ts](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Samples/Xrm.ts)
 ## app.ts/app.js
 The app.ts will compile to app.js, just as the Xrm.ts/Xrm.js.  This contains the business logic that you would like to apply on the entity form. Continuing with the Account example, we might want to perform some simple operations on the CRM form like pre populating an attribute value or provide a complex user interface, such as aggregating data from related records.
-The app.ts requires initialization of the angular app and controller, as with standard Angular scripts. 
+
+The app.ts first requires setting up the containing module.  To keep things simple, our module declaration will match that of the Xrm.ts.  Continuing the Account example, we have:
+
+    module MCS.Account
+
+We next need to create a class that will wrap the work on the Account entity that will be instantiated by the Angular engine.  For a really simple example, we can create a class named account_entity.  This class will provide a constructor that Angular will invoke that provides objects we will need to do our work.  We can also set up some public fields on this class to make our work easier. With our Account, we have  
+
+        export class account_entity
+        {
+                public entityName: string;
+                public entityId: string;
+                public crmUrl: string;
+                public $webapi: IWebApi;    // A generated service for doing webapi calls against CRM
+                public utils: Utils;
+
+                constructor(public $scope?: any, public $http?: ng.IHttpService, public $interval?: ng.IIntervalService) {
+                ...
+                }
+                ...
+        }
+
+The next step requires initialization of the angular app and controller, as with standard Angular scripts. This includes 
 
