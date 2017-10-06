@@ -1,11 +1,13 @@
-# Reference for the Toolbox Plugin and Template #
+# TS Helper Toolbox Plugin and Template Reference #
 
 ![TS Helper Utility](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_main_list_item.png)
 
-## Plugin User Interface ##
-The TypeScript Helper Utility plugin is fairly easy to use.  In a nutshell: the plugin provides a list of the entities within the system, entities for which scripts should be generated are checked, and you select render!  
+The TypeScript Helper Utility plugin consists of two primary components: the user interface for selecting 
 
-The plugin will iterate on the properties and list of related attributes for the selected entities and output them based on the template that you have selected.  A default template has been provided that has been described on the wiki page [[Angular Template Usage]].  More on the syntax of the template below.
+## Plugin User Interface ##
+Once you have everything set up, the plugin is fairly easy to use: load the list of the entities within the system, check entities for which scripts should be generated, and select Generate.
+
+During the generation process, the plugin iterates over each selected entity and its list attributes and outputs the TypeScript result based on the selected template.  A default template has been provided that has been described on the wiki page [[Angular Template Usage]].  More on the syntax of the template below.
 
 The following sections outline the UI elements and how to use them.
 ### Toolbar and Listview Options 
@@ -23,12 +25,12 @@ The main user interface:
 
 ### Actions!
 
-The toolbar provides 2 options for rendering that should be pretty self explanatory: Render Checked or Render Selected.  Render Checked will render the items listed in the Checked Items list.  
+The toolbar provides 2 options for generating that should be pretty self explanatory: *Generate Checked* or *Generate Selected*.  *Generate Checked* will generate the items listed in the Checked Items list.  
 > Note that the processing is relatively fast but a large number of selected items may take some time, depending on your machine.  
 
-The Render Selected will render only the currently highlighted item in the list whether it's checked or not.  This is just a shortcut to render a single item without having to uncheck the rest of your list.  You can also kick off rendering a single item by double clicking the row in the listview. 
+If you choose *Generate Selected*, the plugin will generate your template for only the currently highlighted item in the list whether it's checked or not.  This is just a shortcut to generate a single item without having to uncheck the rest of your list.  You can also generate your script for a single item by double clicking the row in the listview. 
 
-Once rendered, your results will show in a simple dialog.  Here you can review the rendered output to ensure everything looks good.
+Once generated, your results will show in a simple dialog.  Here you can review the generated output to ensure everything looks good.
 ![TS Helper Results](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_rendered_results.png)
 
 From here, Copy will place the results on your clipboard while Save will allow you to save to a file, and OK to close the dialog.
@@ -50,7 +52,7 @@ Project Settings allow you to specify some additional output values and control 
 * **Module Name**: This is the default module name output in your Xrm.ts
 * **Module Notes**: Allows for a short description to be included with the Module name
 * **Retrieve As If Published**: This is applied on the SDK call when retrieving the entity metadata
-* **Script Template**: The current template that will be applied when Render is selected.  On load, the default template is downloaded into the plugin folder.
+* **Script Template**: The current template that will be applied when generating the script.  On load of the plugin, the default template is downloaded into the plugin folder.  You can change this template if you have updates and the plugin will use your updates on the next generate run
 
 ## Template syntax
 A few different templating engines were investigated for this tool, but each had dependencies that were not portable.  For example, the initial tool used in templating was the Typewriter add in for Visual Studio.  This of course meant that we could not deploy as a plugin.  A few others were reviewed but nothing suited the portable need.
@@ -67,9 +69,9 @@ So we wrote a very simple template model that relies on Xml and some regular exp
         <![CDATA[ ]]>  
     </template>  
 
-This describes the general hierarchy used when rendering the EntityMetadata and AttrbuteMetadata output: the template is the root, with child entity elements, which contain child attribute list elements.  
+This describes the general hierarchy used when generating the EntityMetadata and AttrbuteMetadata output: the template is the root, with child entity elements, which contain child attribute list elements.  
 
-The `<template>` element provides a start and stop point for the overall parsing.  Each `<![CDATA[]]>` section serves as the placeholder for the output content, the rendering context based on its current parent element.
+The `<template>` element provides a start and stop point for the overall parsing.  Each `<![CDATA[]]>` section serves as the placeholder for the output content, the generating context based on its current parent element.
 
 Some hard wired properties available from the settings  
 `{#module_name#}`  - name of the parent script module
