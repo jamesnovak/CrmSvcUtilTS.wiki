@@ -4,14 +4,14 @@
 
 TypeScript Helper Class Utility (TS Helper) XrmToolbox plugin is intended to help developers generate TypeScript code to assist with complex CRM form and Web Resource scripting. 
 
-We took a page out of the CRMSVCUTIL playbook and provide a method to generate TypeScript objects based on entities within your solution. While the CRMSVCUTIL Naming Provider extensions allow overriding the code generation output, we are provide a very simple templating tool to generate your TypeScript objects.  The resulting TypeScript objects are then used as part of an Angular based TypeScript framework.
+This project was originally developed by Brendon Colburn ([brendon-colburn](/brendon-colburn)) for his work at Microsoft Consulting Services (MCS) on various xRM projects. Bendon's goal was to provide a standard method CRM WebAPI calls using strongly typed scripts, implemented as TypeScript modules.  We decided that it would best be shared and distributed as an XrmToolbox plugin, so this is the first release.
+
+The original premise takes a page out of the CRMSVCUTIL playbook and provide a method to generate TypeScript objects based on entities within your solution. While the CRMSVCUTIL Naming Provider extensions allow overriding the code generation output, we are provide a very simple templating tool to generate your TypeScript objects.  The resulting TypeScript objects are then used as part of an Angular based TypeScript framework.
 
 > _NOTE: Please let us know if you have any issues with the information and examples provided. As we receive feedback (bugs!) and refine the plugin/templates/scripts and work on additional script models, we will be updating these and other pages. All feedback is welcome and extremely helpful!_
 
 ## Angular Template
 The initial release of the TS Helper plugin includes a template TypeScript leveraging the Angular framework with a focus on simplifying CRM WebAPI calls using generated entity script objects.  It also includes some helper scripts for working within a CRM form or web resource.
-
-This template was originally developed by Brendon Colburn ([brendon-colburn](/brendon-colburn)) for his work at Microsoft Consulting Services (MCS) on various xRM projects. Bendon's goal was to provide a standard method CRM WebAPI calls using strongly typed scripts, implemented as TypeScript modules.
 
 With our current project, we have extended this template to address a few issues, streamline the generated objects, and provide a few more utility methods.  We have extended Brendon's initial tool for generating the TypeScript objects, converting it to an XrmToolbox plugin, and while making that conversion, it has evolved into more of a general templating tool for CRM entities.
 
