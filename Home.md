@@ -8,7 +8,7 @@ We took a page out of the CRMSVCUTIL playbook and provide a method to generate T
 ## Angular Template
 The initial release of the TS Helper plugin includes a template TypeScript leveraging the Angular framework with a focus on simplifying CRM WebAPI calls using generated entity script objects.  It also includes some helper scripts for working within a CRM form or web resource.
 
-This template was originally developed by Brendon Colburn (<https://github.com/brendon-colburn>) for his work at Microsoft Consulting Services (MCS) on various xRM projects. Bendon's goal was to provide a standard method CRM WebAPI calls using strongly typed scripts, implemented as TypeScript modules.
+This template was originally developed by Brendon Colburn ([brendon-colburn](/brendon-colburn)) for his work at Microsoft Consulting Services (MCS) on various xRM projects. Bendon's goal was to provide a standard method CRM WebAPI calls using strongly typed scripts, implemented as TypeScript modules.
 
 With our current project, we have extended this template to address a few issues, streamline the generated objects, and provide a few more utility methods.  We have extended Brendon's initial tool for generating the TypeScript objects, converting it to an XrmToolbox plugin, and while making that conversion, it has evolved into more of a general templating tool for CRM entities.
 
