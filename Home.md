@@ -19,6 +19,6 @@ Using three files might seem like overkill for working with script web resources
 
 ## The Template and the Tool
 
-Continue with the page [Angular Template Usage](https://github.com/jamesnovak/CrmSvcUtilTS/wiki/Angular-Template-Usage) for more details on each resource included in this template.  This page provides a bit more detail on each page within the Angular based template and how they can be used.
+Continue with the page [[Angular Template Usage]] for more details on each resource included in this template.  This page provides a bit more detail on each page within the Angular based template and how they can be used.
 
-For the TS Helper XrmToolbox plugin usage, continue with the page titled [TS Helper Utility XrmToolbox Usage and Reference](https://github.com/jamesnovak/CrmSvcUtilTS/wiki/TS-Helper-Utility-XrmToolbox-Usage-and-Reference)
+For the TS Helper XrmToolbox plugin usage, continue with the page titled [[TS Helper Utility XrmToolbox Usage and Reference]].
