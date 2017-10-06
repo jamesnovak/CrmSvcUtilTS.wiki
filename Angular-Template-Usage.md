@@ -2,7 +2,7 @@
 
 Using this solution is straightforward: simply include the index.html web resource on your entity form as you would a standard CRM HTML web resource.  Once the web resource loads, we can proceed with manipulating the entity form, making WebAPI calls, etc.
 
-## Your Index.html
+## Index.html
 The index.html web resource can be very simple.  It follows the Angular model of tagging the ng-app and the ng-controller. Here is an example of an entire index.html file: 
 
      <html ng-app="app">    
@@ -22,8 +22,10 @@ This minimal bit of HTML is all we need to load the Angular libraries, our gener
 
 Once complete, simply add the index.html web resource to the correct CRM form.
 
-## Your Xrm.ts/Xrm.js
-Your Xrm.ts will render an Xrm.js via the TypeScript compiler, but we will discuss the TypeScript Xrm.ts.  This file is a bit more complex.  The Xrm.ts provides base TypeScript interfaces, classes, and methods that primarily focus on WebAPI calls.  Predefined interfaces include: 
+## Xrm.ts/Xrm.js
+Your Xrm.ts will render an Xrm.js via the TypeScript compiler, but we will discuss the TypeScript Xrm.ts.  This file is a bit more complex.  The Xrm.ts provides base TypeScript interfaces, classes, and methods that primarily focus on WebAPI calls.  All interfaces, classes, etc are contained within a common TypeScript module definition.   For example, using the Account system entity, our module would be named `MCS.Account`.
+
+The interfaces outline the expected classes and their functional definition in TypeScript.  Our initial template includes the following predefined interfaces: 
 
 ### interface IRetrieveMultipleData<T>
 Outlines methods for entity objects passed to the WebAPI calls. Each entity referenced in your script will implement this interface.
@@ -126,6 +128,8 @@ This class will contain the data that is passed to the WebAPI methods for create
 			if (initData == undefined) { return; } 
       			this.id = initData.accountid;
 			...
-
-## Your app.ts/app.js
+You can download a 
+## app.ts/app.js
+The app.ts will compile to app.js, just as the Xrm.ts/Xrm.js.  This contains the business logic that you would like to apply on the entity form. Continuing with the Account example, we might want to perform some simple operations on the CRM form like pre populating an attribute value or provide a complex user interface, such as aggregating data from related records.
+The app.ts requires initialization of the angular app and controller, as with standard Angular scripts. 
 
