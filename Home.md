@@ -29,3 +29,5 @@ With these generated classes, developers can easily call WebAPI methods with str
 Continue with the page [[Angular Template Reference]] for more details on the resource highlighted above and the Angular based template. This page provides a bit more detail on each component Angular based model, how they can be used, and some examples.
 
 For the TS Helper XrmToolbox plugin usage, continue with the page titled [[Plugin Reference]].  This provides information on how to use the plugin and it various options and how to create your own templates from the CRM entities and attributes.
+
+And for more information on creating your own custom template, please review the [[Template Reference]] wiki page.
