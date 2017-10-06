@@ -1,5 +1,37 @@
 # Reference for the Toolbox Plugin and Template #
-## Overview ##
+
+![TS Helper Utility](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_main_list_item.png)
+
+## Plugin User Interface ##
+The TypeScript Helper Utility plugin is fairly easy to use.  In a nutshell: the plugin provides a list of the entities within the system, entities for which scripts should be generated are checked, and you select render!  
+
+The plugin will iterate on the properties and list of related attributes for the selected entities and output them based on the template that you have selected.  A default template has been provided that has been described on the wiki page [[Angular Template Usage]].  More on the syntax of the template below.
+
+The following sections outline the UI elements and how to use them.
+### Toolbar and Listview Options 
+![TS Heler main toolbar](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_main_ui_toolbar.png)
+Most of the toolbar elements are self explanatory so we can cover them quickly.  Close Tab is the standard XrmToolbox close tab, while Load Entities does what it says, loading the entities using the active connection. 
+
+Once loaded, the Check All and Check None links also do what they say, toggling all items in the list checked or unchecked.  To the far right, the GitHub link takes you to the this wiki [[Home]] page.
+
+The listview will group the entities by either System or Custom entity.  You can filter the list by typing in the filter toolbar textbox.  This filter is fairly simple, just checking whether the Display Name of the entity contains the text entered.  You can also sort on each of the columns in the listview, but the list will remain grouped by System vs Custom entity.  
+
+The listview supports single selection but you can check multiple items using the checkboxes to the left.  On the bottom right, you will see a summary of the items that have been checked from the main listview labeled Checked Items.  This is just to make things easy to track if your system contains a large amount of entities.
+
+The main user interface:
+![Main TS Helper User Interface](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Documentation/ts_helper_main_ui.png)
+
+### Actions!
+
+The toolbar provides 2 options for rendering that should be pretty self explanatory: Render Checked or Render Selected.  Render Checked will render the items listed in the Checked Items list.  
+> Note that the processing is relatively fast but a large number of selected items may take some time, depending on your machine.  
+
+
+### Filter and Project Settings 
+
+
+
+## Template syntax
 A few different templating engines were investigated for this tool, but each had dependencies that were not portable.  For example, the initial tool used in templating was the Typewriter add in for Visual Studio.  This of course meant that we could not deploy as a plugin.  A few others were reviewed but nothing suited the portable need.
 
 So we wrote a very simple template model that relies on Xml and some regular expressions to get this done. The template itself is an Xml file with a simple structure:  
