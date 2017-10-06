@@ -25,7 +25,7 @@ The index.html web resource can be very simple.  It follows the Angular model of
 
 This minimal bit of HTML is all we need to load the Angular libraries, our generated Xrm.js, and our app.js.  In our situation, we are using relative "virtual" folder paths in our web resource naming.  For example, "new_/entity/Xrm.js". This means that our reference to Xrm.js is in the same "folder" as index.html but we need to provide relative paths for the Client Context script that provides the Xrm.Page context.
 
-Once complete, simply add the index.html web resource to the correct CRM form.
+Once complete, simply add the index.html web resource to the correct CRM form.  If this solution does not provide a user interface, simply set Visible on the web resource false. 
 
 You can download a copy of the index.html sample here: [index.html](https://github.com/jamesnovak/CrmSvcUtilTS/blob/master/Samples/index.html)
 
